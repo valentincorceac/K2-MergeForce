@@ -1,32 +1,14 @@
 //document.addEventListener("DOMContentLoaded", () => {
-const dialog    = document.querySelector("#eventDialog");
-const content   = document.querySelector("#dialogContent");
-//search bar
-//const searchForm = document.querySelector("#search-form");
-//const searchBar = document.querySelector("#search-bar");
-const eventList = document.querySelectorAll(".eventlist");
-// Hämta aktuell tid från besökarens enhet.
-const now = Date.now();
 
 
-// Dölj evenemang som redan har börjat.
-/*eventList.forEachr(card => {
-    const startTime = Date.parse(card.dataset.start);
-
-    if (!Number.isFinite(startTime) || startTime <= now) {
-        card.remove();
-    }
-});*/
-//const searchFeedback = document.querySelector("#search-feedback");
-//const searchFeedbackField = document.querySelector(".search-feedback-field");
+const dialog = document.querySelector("#eventDialog");
+const content = document.querySelector("#dialogContent");
 const apiStatus = document.getElementById("apiStatus");
-const apiStatusfilter = document.getElementById("api-status");
 const apiSearch = document.querySelector("#api-event-search");
 const loadBTN = document.getElementById("loadBTN");
 const apiURL = "http://localhost:5043/api/events";
 const apiEventList = document.getElementById("apiEventLoader");
 const apifilter = document.getElementById("api-load-filter");
-//const articles = document.querySelectorAll("main article");
 
 
 //En tom array[] som sedan hämtar data/lista för att fylla den.
@@ -36,7 +18,6 @@ let apiLoaded = false;
 
 loadExampleEvents();
 
-
 function showFilterCategory() {
     const selectedCategory = apifilter.value;
     const searchText = apiSearch.value.trim().toLowerCase();
@@ -45,7 +26,7 @@ function showFilterCategory() {
         const matchesSearch = event.title.toLowerCase().startsWith(searchText);
         return matchesFilter && matchesSearch;
     });
-    //Tar bort gamla listor så dom inte dubbleras.
+  
     apiEventList.replaceChildren();
 
     for (const event of matches) {
@@ -53,18 +34,11 @@ function showFilterCategory() {
             eventCard.className = `eventlist`;
             eventCard.id = `${event.id}`;
             
-
             const title = document.createElement("h3");
             title.textContent = `${event.title}`;
 
-            
-            
-
             const category = document.createElement("p");
             category.textContent = `${event.category}`;
-            
-        
-            
 
             eventCard.append(title, category);
             eventCard.addEventListener("click", () => openDialog(event));
@@ -113,34 +87,6 @@ async function loadExampleEvents() {
             apiStatus.textContent = "Det finns inga event att visa.";
             return;
         }
-        
-        
-        for (const event of events) {
-            const eventCard = document.createElement("article");
-            eventCard.className = `eventlist`;
-            eventCard.id = `${event.id}`;
-            
-
-            const title = document.createElement("h3");
-            title.textContent = `${event.title}`;
-
-            
-            
-
-            const category = document.createElement("p");
-            category.textContent = `${event.category}`;
-            
-        
-            
-
-            eventCard.append(title, category);
-            eventCard.addEventListener("click", () => openDialog(event));
-            apiEventLoader.append(eventCard);
-
-        }
-        
-
-
 
         showFilterCategory();
     } catch (error) {
@@ -192,182 +138,22 @@ loadBTN.addEventListener("click", loadExampleEvents);
 apifilter.addEventListener("change", () => {
     if (apiLoaded) showFilterCategory();
 });
-/* filtrerar på id på hårdkodade artiklarna i HTML.
-apifilter.addEventListener("change", function () {
-            articles.forEach(function (a) {
-            a.hidden = val.value !== "event" && a.id !== val.value;
-            });
-        });
-*/
-apiSearch.addEventListener("input", () => {
-    if (apiLoaded) showFilterCategory();
-});
-
-/*
-async function loadExempelEvents(){
-    apiStatus.textContent = "Hämtar evenemang...";
-
-    apiEventList.replaceChildren();
-    
-    loadBTN.disabled = true;
-
-    let userMessage = "Evenemang kunde inte hämtas. Försök igen.";
-
-    try{
-        const response = await fetch(apiURL);
-
-        if(!response.ok){
-            if(response.status === 404){
-                userMessage = "Evenemang kunde inte hittas.";
-            }else if(response.status >= 500 && response.status <= 599){
-                userMessage = "Tjänsten har problem. Försök igen senare";
-            }
-            throw new Error(`Http-fel: ${response.status}`);
-        }
-
-        const events = await response.json();
-        apifilterEvent = events;
-
-        apiLoaded = true;
-        
-        if(events.length === 0){
-            apiStatus.textContent = "Det finns inga evenemang att visa";
-            return;
-        }
-
-
-
-        console.log(events);
-        for (const event of events) {
-            const eventCard = document.createElement("article");
-            eventCard.className = `eventlist`;
-            eventCard.id = `${event.id}`;
-            const startsAt = new Date(event.startsAt);
-            const eventTime = startsAt.toLocaleTimeString("sv-SE", {hour:"2-digit", minute:"2-digit"});
-            const eventdate = startsAt.toLocaleDateString("sv-SE");
-
-            const title = document.createElement("h3");
-            title.textContent = `${event.title}`;
-            const venue = document.createElement("p");
-            venue.textContent = `${event.venue}`;
-            const organizer = document.createElement("p");
-            organizer.textContent = `${event.organizer}`;
-            const time = document.createElement("p");
-            time.textContent = `${eventTime}`;
-            const date = document.createElement("p");
-            date.textContent = `${eventdate}`;
-            const category = document.createElement("p");
-            category.textContent = `${event.category}`;
-            const description = document.createElement("p");
-            description.textContent = `${event.description}`;
-        
-            
-
-            eventCard.append(title, venue, organizer, time, date, category, description);
-            apiEventList.append(eventCard);
-
-        }
-
-        apiStatus.textContent = `${events.length} evenemang hämtades`;
-
-    }catch(error){
-        console.error("Kunde inte hämnta exempelevents. Se network för mer information");
-        apiStatus.textContent = userMessage;
-    }finally{
-        loadBTN.disabled = false;
-    }
-}
-loadBTN.addEventListener("click", loadExempelEvents);
-
-apifilter.addEventListener("change", () => {
-    if (apiLoaded) showFilterCategory();
-});
 
 apiSearch.addEventListener("input", () => {
     if (apiLoaded) showFilterCategory();
 });
-
-
-
-
-/*searchForm.addEventListener("input", event => {
-    event.preventDefault();
-
-    let eventMatch = false;
-
-    const searchValue = searchBar.value.toLowerCase().trim();
-    
-
-    eventList.forEach(card => {
-        const eventTitle =  card.querySelector("h3").textContent.toLowerCase();
-        if (eventTitle.startsWith(searchValue)){
-        card.style.display = "";
-        searchFeedbackField.classList.remove("error");
-        searchFeedback.textContent = "";
-        eventMatch = true;
-    } 
-    else {
-        card.style.display = "none";
-    }
-    
-    if (eventMatch) {
-    searchFeedbackField.classList.remove("error");
-    searchFeedback.textContent = "";
-    } else {
-        searchFeedbackField.classList.add("error");
-        searchFeedback.textContent = "Inga evenemang matchar din sökning.";
-    }
-
-    });
-
-});*/
-
 
 const bookingForm = document.querySelector("#booking form");
 const feedback = document.getElementById("feedback");
 const selectEvent = document.querySelector("#selectEvent");
-
-//if (!bookingForm || !feedback) {
-//    return;
-//}
-// hämtar telefonnummer, namn och email. 
 const nameInput = document.getElementById("name");
 const emailInput = document.getElementById("email");
 const phoneInput = document.getElementById("phone");
 
-// maxtak på bokning
-const eventData = [
-    {id: "code-night", max: 50, booked: 50 }, 
-    {id: "game-night", max: 50, booked: 27 },
-    {id: "movie-night", max: 100, booked: 48 }
-];
-
-function updateEventAvailability() {
-    Array.from(selectEvent.options).forEach(option =>  {
-        const val = option.value
-        const eventItem = eventData.find(e => e.id === val);
-
-        if (eventItem) {
-            const remaining = eventItem.max - eventItem.booked;
-            let cleantext = option.text.split(" (")[0];
-
-            if (remaining <= 0) {
-                option.text = `${cleantext} - FULLBOKAT`;
-                option.disabled = true;
-            } else {
-                option.text = `${cleantext} (${remaining} platser kvar)`;
-            }
-        }
-    });
-}
-
-//if (!nameInput || !emailInput || !selectEvent) {
-//    return;
-//}
+console.log("phoneInput:", phoneInput);
+console.log("bookingForm:", bookingForm);
 
 
-
-updateEventAvailability();
 // Mahmoud: Stänger av inbyggda meddelanden för att visa egna, specifika fel i sidans återkoppling.
     if (bookingForm && feedback){
         bookingForm.noValidate = true;
@@ -455,12 +241,6 @@ bookingForm.addEventListener("submit", (event) => {
         showFieldError(selectEvent, "Välj ett evenemang.");
         return;
     }
-    // --- NY KONTROLL: Kolla om evenemanget är fullbokat ---
-            const selectedEventData = eventData.find(e => e.id === eventValue);
-            if (selectedEventData && selectedEventData.booked >= selectedEventData.max) {
-                showFieldError(selectEvent, "FULLBOKAT: Det går inte att anmäla sig till detta evenemang.");
-                return;
-    }
 
     const eventName =
         selectEvent.options[selectEvent.selectedIndex].text;
@@ -473,7 +253,225 @@ bookingForm.addEventListener("submit", (event) => {
 
     feedback.classList.add("success");
     bookingForm.reset();
-    updateEventAvailability();
+  
 });
+
+
+// ===============================
+// PREVIOUS IMPLEMENTATION 
+// Kept for project history.
+// ===============================
+
+// api
+
+// async function loadExempelEvents(){
+//     apiStatus.textContent = "Hämtar evenemang...";
+
+//     apiEventList.replaceChildren();
+    
+//     loadBTN.disabled = true;
+
+//     let userMessage = "Evenemang kunde inte hämtas. Försök igen.";
+
+//     try{
+//         const response = await fetch(apiURL);
+
+//         if(!response.ok){
+//             if(response.status === 404){
+//                 userMessage = "Evenemang kunde inte hittas.";
+//             }else if(response.status >= 500 && response.status <= 599){
+//                 userMessage = "Tjänsten har problem. Försök igen senare";
+//             }
+//             throw new Error(`Http-fel: ${response.status}`);
+//         }
+
+//         const events = await response.json();
+//         apifilterEvent = events;
+
+//         apiLoaded = true;
+        
+//         if(events.length === 0){
+//             apiStatus.textContent = "Det finns inga evenemang att visa";
+//             return;
+//         }
+
+
+//         console.log(events);
+//         for (const event of events) {
+//             const eventCard = document.createElement("article");
+//             eventCard.className = `eventlist`;
+//             eventCard.id = `${event.id}`;
+//             const startsAt = new Date(event.startsAt);
+//             const eventTime = startsAt.toLocaleTimeString("sv-SE", {hour:"2-digit", minute:"2-digit"});
+//             const eventdate = startsAt.toLocaleDateString("sv-SE");
+
+//             const title = document.createElement("h3");
+//             title.textContent = `${event.title}`;
+//             const venue = document.createElement("p");
+//             venue.textContent = `${event.venue}`;
+//             const organizer = document.createElement("p");
+//             organizer.textContent = `${event.organizer}`;
+//             const time = document.createElement("p");
+//             time.textContent = `${eventTime}`;
+//             const date = document.createElement("p");
+//             date.textContent = `${eventdate}`;
+//             const category = document.createElement("p");
+//             category.textContent = `${event.category}`;
+//             const description = document.createElement("p");
+//             description.textContent = `${event.description}`;
+           
+
+//             eventCard.append(title, venue, organizer, time, date, category, description);
+//             apiEventList.append(eventCard);
+
+//         }
+
+//         apiStatus.textContent = `${events.length} evenemang hämtades`;
+
+//     }catch(error){
+//         console.error("Kunde inte hämnta exempelevents. Se network för mer information");
+//         apiStatus.textContent = userMessage;
+//     }finally{
+//         loadBTN.disabled = false;
+//     }
+// }
+
+// loadBTN.addEventListener("click", loadExempelEvents);
+
+// apifilter.addEventListener("change", () => {
+//     if (apiLoaded) showFilterCategory();
+// });
+
+// apiSearch.addEventListener("input", () => {
+//     if (apiLoaded) showFilterCategory();
+// });
+
+        // for (const event of events) {
+        //     const eventCard = document.createElement("article");
+        //     eventCard.className = `eventlist`;
+        //     eventCard.id = `${event.id}`;
+  
+        //     const title = document.createElement("h3");
+        //     title.textContent = `${event.title}`;
+
+        //     const category = document.createElement("p");
+        //     category.textContent = `${event.category}`;
+
+        //     eventCard.append(title, category);
+        //     eventCard.addEventListener("click", () => openDialog(event));
+        //     apiEventLoader.append(eventCard);
+
+        // }
+
+// Dölj hides events that have started
+
+//const now = Date.now();
+
+// eventList.forEachr(card => {
+//     const startTime = Date.parse(card.dataset.start);
+//     if (!Number.isFinite(startTime) || startTime <= now) {
+//         card.remove();
+//     }
+// });
+
+//----------
+
+
+//search bar -------------------
+//const searchForm = document.querySelector("#search-form");
+//const searchBar = document.querySelector("#search-bar");
+//const searchFeedback = document.querySelector("#search-feedback");
+//const searchFeedbackField = document.querySelector(".search-feedback-field");
+//const eventList = document.querySelectorAll(".eventlist");
+
+// searchForm.addEventListener("input", event => {
+//     event.preventDefault();
+
+//     let eventMatch = false;
+//     const searchValue = searchBar.value.toLowerCase().trim();    
+
+//     eventList.forEach(card => {
+//         const eventTitle =  card.querySelector("h3").textContent.toLowerCase();
+//         if (eventTitle.startsWith(searchValue)){
+//         card.style.display = "";
+//         searchFeedbackField.classList.remove("error");
+//         searchFeedback.textContent = "";
+//         eventMatch = true;
+//     } 
+//     else {
+//         card.style.display = "none";
+//     }
+    
+//     if (eventMatch) {
+//     searchFeedbackField.classList.remove("error");
+//     searchFeedback.textContent = "";
+//     } else {
+//         searchFeedbackField.classList.add("error");
+//         searchFeedback.textContent = "Inga evenemang matchar din sökning.";
+//     }
+
+//     });
+
+// });
+
+//--------------
+
+
+// category filter ----------
+
+//const articles = document.querySelectorAll("main article");
+
+// apifilter.addEventListener("change", function () {
+//     articles.forEach(function (a) {
+//         a.hidden = val.value !== "event" && a.id !== val.value;
+//     });
+// });
+
+//----------
+
+// max --------------
+
+// maxtak på bokning
+// const eventData = [
+//     {id: "code-night", max: 50, booked: 50 }, 
+//     {id: "game-night", max: 50, booked: 27 },
+//     {id: "movie-night", max: 100, booked: 48 }
+// ];
+
+// function updateEventAvailability() {
+//     Array.from(selectEvent.options).forEach(option =>  {
+//         const val = option.value
+//         const eventItem = eventData.find(e => e.id === val);
+
+//         if (eventItem) {
+//             const remaining = eventItem.max - eventItem.booked;
+//             let cleantext = option.text.split(" (")[0];
+
+//             if (remaining <= 0) {
+//                 option.text = `${cleantext} - FULLBOKAT`;
+//                 option.disabled = true;
+//             } else {
+//                 option.text = `${cleantext} (${remaining} platser kvar)`;
+//             }
+//         }
+//     });
+// }
+
+
+//----------------
+
+//max2
+
+// --- NY KONTROLL: Kolla om evenemanget är fullbokat ---
+    //         const selectedEventData = eventData.find(e => e.id === eventValue);
+    //         if (selectedEventData && selectedEventData.booked >= selectedEventData.max) {
+    //             showFieldError(selectEvent, "FULLBOKAT: Det går inte att anmäla sig till detta evenemang.");
+    //             return;
+    // }
+
+//---------
+
+
 //});
+
 
