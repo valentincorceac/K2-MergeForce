@@ -50,25 +50,25 @@ function showFilterCategory() {
 
     for (const event of matches) {
         const eventCard = document.createElement("article");
-        eventCard.className = `eventlist`;
-        eventCard.id = `${event.id}`;
-        
+            eventCard.className = `eventlist`;
+            eventCard.id = `${event.id}`;
+            
 
-        const title = document.createElement("h3");
-        title.textContent = `${event.title}`;
+            const title = document.createElement("h3");
+            title.textContent = `${event.title}`;
 
-        
-        
+            
+            
 
-        const category = document.createElement("p");
-        category.textContent = `${event.category}`;
+            const category = document.createElement("p");
+            category.textContent = `${event.category}`;
+            
         
-    
-        
+            
 
-        eventCard.append(title, category);
-        eventCard.addEventListener("click", () => openDialog(event));
-        apiEventLoader.append(eventCard);
+            eventCard.append(title, category);
+            eventCard.addEventListener("click", () => openDialog(event));
+            apiEventLoader.append(eventCard);
     }
 
     if (matches.length === 0) {
@@ -139,10 +139,10 @@ async function loadExampleEvents() {
 
         }
         
-        funk();
 
 
-        //showFilterCategory();
+
+        showFilterCategory();
     } catch (error) {
         console.error("Kunde inte hämta event.se network för mer information.");
         apiStatus.textContent = userMessage;
