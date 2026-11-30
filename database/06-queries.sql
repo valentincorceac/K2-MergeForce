@@ -1,32 +1,28 @@
--- UPPGIFT 1 – JOIN
-
--- Fråga: Vilka besökare har anmält sig till vilka evenemang? 
+-- Fråga: Vilka besökare har anmält sig till vilka evenemang?
 
 -- En resultatrad representerar:
--- En anmälan med besökarens namn och evenemangets titel.
+-- En anmälan med anmälnings-ID, besökarens namn, evenemangets titel,
+-- datum, starttid och tidpunkt för registreringen.
 
--- Tabeller: Registration, Visitor och Event.
+-- Tabeller: dbo.Registration, dbo.Visitor och dbo.EventFlow.
 
 -- Kopplingar:
--- Registration.FkVisitorId (FK) = Visitor.VisitorId (PK).
--- Registration.FkEventId (FK) = Event.EventId (PK).
+-- dbo.Registration.VisitorId (FK) = dbo.Visitor.VisitorId (PK)
+-- dbo.Registration.EventId (FK) = dbo.EventFlow.EventId (PK)
 
 SELECT
     r.RegistrationId,
-    v.FullName AS VisitorName,
+    v.VisitorName,
     e.Title AS EventTitle,
-    e.Date AS EventDate,
+    e.EventDate,
     e.StartAt,
     r.RegisteredAt
-FROM Registration AS r
-INNER JOIN Visitor AS v
-    ON v.VisitorId = r.FkVisitorId
-INNER JOIN Event AS e
-    ON e.EventId = r.FkEventId
-
-ORDER BY e.Date, e.StartAt, v.FullName;
-
-
+FROM dbo.Registration AS r
+INNER JOIN dbo.Visitor AS v
+    ON v.VisitorId = r.VisitorId
+INNER JOIN dbo.EventFlow AS e
+    ON e.EventId = r.EventId
+ORDER BY e.EventDate, e.StartAt, v.VisitorName;
 
 -- UPPGIFT 2 – AGGREGAT
 
@@ -35,22 +31,23 @@ ORDER BY e.Date, e.StartAt, v.FullName;
 -- En resultatrad representerar:
 -- Ett evenemang med antalet anmälningar, även om antalet är noll.
 
--- Tabeller: Event och Registration.
+-- Tabeller: dbo.EventFlow och dbo.Registration.
 
 -- Koppling:
--- Event.EventId (PK) = Registration.FkEventId (FK).
+-- dbo.EventFlow.EventId (PK) = dbo.Registration.EventId (FK).
 
 SELECT
     e.EventId,
     e.Title AS EventTitle,
     COUNT(r.RegistrationId) AS RegistrationCount
-FROM Event AS e
-LEFT JOIN Registration AS r
-    ON r.FkEventId = e.EventId
+FROM dbo.EventFlow AS e
+LEFT JOIN dbo.Registration AS r
+    ON r.EventId = e.EventId
 GROUP BY
     e.EventId,
-    e.Title
-ORDER BY RegistrationCount DESC;
+    e.Title,
+    e.StartAt
+ORDER BY RegistrationCount DESC, e.StartAt ASC;
 
 -- 3. Verifiera frågorna
   
