@@ -1,5 +1,10 @@
 //document.addEventListener("DOMContentLoaded", () => {
-
+/*
+- `/api/events` – 200 och en lista med evenemang.
+- `/api/events/1` – 200 och ett evenemang. Testa `/api/events/9999` för 404.
+- `/api/test/empty` – 200 och en tom lista (`[]`).
+- `/api/test/error` – 500 och ett simulerat fel.
+*/
 
 const dialog = document.querySelector("#eventDialog");
 const content = document.querySelector("#dialogContent");
@@ -31,18 +36,30 @@ function showFilterCategory() {
 
     for (const event of matches) {
         const eventCard = document.createElement("article");
-            eventCard.className = `eventlist`;
-            eventCard.id = `${event.id}`;
-            
-            const title = document.createElement("h3");
-            title.textContent = `${event.title}`;
 
-            const category = document.createElement("p");
-            category.textContent = `${event.category}`;
+        eventCard.tabIndex = 0;
+        eventCard.setAttribute("role", "button");
 
-            eventCard.append(title, category);
-            eventCard.addEventListener("click", () => openDialog(event));
-            apiEventList.append(eventCard);
+        eventCard.className = `eventlist`;
+        eventCard.id = `${event.id}`;
+        
+        const title = document.createElement("h3");
+        title.textContent = `${event.title}`;
+
+        const category = document.createElement("p");
+        category.textContent = `${event.category}`;
+
+        eventCard.append(title, category);
+        eventCard.addEventListener("click", () => openDialog(event));
+        
+        eventCard.addEventListener("keydown", (e) => {
+            if(e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openDialog(event);                               
+            }
+        });
+
+        apiEventList.append(eventCard);
     }
 
     if (matches.length === 0) {
@@ -59,14 +76,14 @@ async function loadExampleEvents() {
     apifilter.replaceChildren(new Option("Alla event", ""));
     loadBTN.disabled = true;
 
-    let userMessage = "eventen kunde inte hämtas";
+    let userMessage = "Evenemang kunde inte hämtas";
 
     try {
         const response = await fetch(apiURL);
 
         if (!response.ok) {
             if (response.status === 404) {
-                userMessage = "Eventen kunde inte hittas";
+                userMessage = "Evenemang kunde inte hittas";
             }else if (response.status >= 500 && response.status <= 599) {
                 userMessage = "Tjänsten har problem.försök igen senare";
             }
