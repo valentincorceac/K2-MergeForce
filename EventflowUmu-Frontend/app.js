@@ -229,10 +229,10 @@ bookingForm.addEventListener("submit", (event) => {
         showFieldError(phoneInput, "Ange ditt telefonnummer.");
         return;
     }
-// Användaren kan minst skriva 7 siffor. \D = enbart skriva siffra och /g = global, alla träffar.
+    // Användaren kan minst skriva 7 siffor. \D = enbart skriva siffra och /g = global, alla träffar.
     const minPhoneDigits = 7;
     const digitsOnly = phone.replace(/\D/g, "");
-// kontrollerar antalet siffor är mindre än 7 eller större än 10 = logiskt eller. 
+    // kontrollerar antalet siffor är mindre än 7 eller större än 10 = logiskt eller. 
     if (digitsOnly.length < minPhoneDigits || digitsOnly.length > maxPhoneDigits) {
         showFieldError (phoneInput, `Ange ett telefonnummer med ${minPhoneDigits}-${maxPhoneDigits} siffror, till exempel 070-1234567`
         );
