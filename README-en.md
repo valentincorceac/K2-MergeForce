@@ -178,7 +178,9 @@ Testing is done manually in the browser. The API must be running first.
 
 ## Kanban board
 
+- **Nice to have:** Ideas and tasks that are not required.
 - **Backlog:** Ideas and future tasks.
+- **Sprint Goal:** Weekly goals.
 - **Ready:** Tasks that meet the Definition of Ready.
 - **In Progress:** Work in progress.
 - **Review / PR:** Waiting for review.
