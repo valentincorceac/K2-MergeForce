@@ -84,17 +84,36 @@ async function loadExampleEvents() {
         }
 
         if (apifilterEvent.length === 0) {
+            apiEventList.replaceChildren();
+            buildEventSelect([]);
             apiStatus.textContent = "Det finns inga event att visa.";
             return;
         }
 
+        buildEventSelect(apifilterEvent);
+
         showFilterCategory();
     } catch (error) {
-        console.error("Kunde inte hämta event.se network för mer information.");
+        console.error("Kunde inte hämta event. Se network för mer information.");
         apiStatus.textContent = userMessage;
     }finally {
         loadBTN.disabled = false;
     }
+}
+
+function buildEventSelect(eventList) {
+    selectEvent.replaceChildren();
+    const firstChoice = document.createElement("option");
+    firstChoice.value = "";
+    firstChoice.textContent = "Välj ett evenemang";
+    selectEvent.appendChild(firstChoice);
+
+    eventList.forEach(ev => {
+        const option = document.createElement("option");
+        option.value = ev.id;
+        option.textContent = ev.title;
+        selectEvent.appendChild(option);
+    });
 }
 
 document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
@@ -153,12 +172,7 @@ const phoneInput = document.getElementById("phone");
 console.log("phoneInput:", phoneInput);
 console.log("bookingForm:", bookingForm);
 
-
-// Mahmoud: Stänger av inbyggda meddelanden för att visa egna, specifika fel i sidans återkoppling.
-    if (bookingForm && feedback){
-        bookingForm.noValidate = true;
-    }
-        
+    
 
 // Mahmoud: Samlar felhanteringen i en funktion. aria-invalid markerar felet, aria-describedby kopplar meddelandet och focus hjälper användaren att rätta.
 function showFieldError(field, message) {
@@ -215,10 +229,10 @@ bookingForm.addEventListener("submit", (event) => {
         showFieldError(phoneInput, "Ange ditt telefonnummer.");
         return;
     }
-// Användaren kan minst skriva 7 siffor. \D = enbart skriva siffra och /g = global, alla träffar.
+    // Användaren kan minst skriva 7 siffor. \D = enbart skriva siffra och /g = global, alla träffar.
     const minPhoneDigits = 7;
     const digitsOnly = phone.replace(/\D/g, "");
-// kontrollerar antalet siffor är mindre än 7 eller större än 10 = logiskt eller. 
+    // kontrollerar antalet siffor är mindre än 7 eller större än 10 = logiskt eller. 
     if (digitsOnly.length < minPhoneDigits || digitsOnly.length > maxPhoneDigits) {
         showFieldError (phoneInput, `Ange ett telefonnummer med ${minPhoneDigits}-${maxPhoneDigits} siffror, till exempel 070-1234567`
         );
