@@ -110,6 +110,8 @@ async function loadExampleEvents() {
         }
 
         if (apifilterEvent.length === 0) {
+            apiEventList.replaceChildren();
+            buildEventSelect([]);
             apiStatus.textContent = "Det finns inga event att visa.";
             return;
         }
