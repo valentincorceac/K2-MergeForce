@@ -8,7 +8,7 @@ Projektet är en webbapplikation för kommunens invånare att hitta och söka ef
 Kommunens invånare får ett ställe där alla kommande evenemang visas. Arrangörer kan dessutom se hur många som har registrerat sig till ett evenemang, så att de kan planera för alla deltagare.
 
 ## Centralt användarflöde
-Användaren öppnar webbsidan → kommande evenemang visas på framsidan → användaren kan söka efter titel och filtrera efter kategori → klickar på ett evenemang för att se detaljer → klickar på registreringsknappen i detaljvyn för att komma till registreringsformuläret → fyller i sina uppgifter för att anmäla sig till evenemanget.
+Användaren öppnar webbsidan → kommande evenemang visas på huvudsidan → användaren kan söka efter titel och filtrera efter kategori → klickar på ett evenemang för att se detaljer → klickar på anmälnings knappen i detaljvyn för att komma till registreringsformuläret → fyller i sina uppgifter för att anmäla sig till evenemanget.
 
 ## Tekniker
 HTML, CSS, JavaScript, C#/.NET 10, REST API/JSON, Fetch API, SQL Server, Git/GitHub
@@ -26,7 +26,7 @@ K2-UmeaTeam/
 │   ├── team-rules.md          # Teamregler
 │   ├── ForelageERDmodel.png   # Första version av databasmodell
 │   ├── Interaktiv-användarflöde.md     # Interaktivt användarflöde
-│   ├── Robust API-flöde och formaliserad review.md
+│   ├── Robust API-flöde och formaliserad review.md  # Riskbedömning av ett API-anrop
 │   ├── daily-log.md           # Scrum möte log
 │   ├── erdplus.png            # ERD model i chen notation
 │   ├── felmatris.md           # API-statusmatris
@@ -47,7 +47,7 @@ K2-UmeaTeam/
 ## Installation och start
 ### 1. Klona projektet
 ```powershell
-git clone https://github.com/valentincorceac/K2-UmeaTeam.git
+git clone  https://github.com/valentincorceac/K2-MergeForce.git
 ```
 ### 2. Klona och starta API:et 
 ```powershell
@@ -70,16 +70,16 @@ fristående i det här projektet.
 #### Steg
 1. Öppna SSMS och anslut till din SQL Server-instans.
 2. Kör skripten i följande ordning (filerna finns i mappen `database/`):
-
-   1. `01-schema.sql` – skapar databasen och tabellerna
-   2. `02-data.sql` – databas testdata.
-   3. `03-queries.sql` – join frågor.
-   4. `04-procedures.sql` - SQL-procedur för att sortera efter kategori
-   5. `05-queries.sql` - join fråger
-   6. `06-triggers.sql` - skapar trigger som loggar alla nya anmälningar automatiskt
-   7. `07-trigger-tests.sql` - testar trigger
-   8. `08-views.sql` – view för att se all information om evenemang.
-
+---
+  1. `01-schema.sql` – skapar databasen och tabellerna
+  2. `02-data.sql` – databas testdata.
+  3. `03-queries.sql` – join frågor.
+  4. `04-procedures.sql` - SQL-procedur för att sortera efter kategori
+  5. `05-queries.sql` - join fråger
+  6. `06-triggers.sql` - skapar trigger som loggar alla nya anmälningar automatiskt
+  7. `07-trigger-tests.sql` - testar trigger
+  8. `08-views.sql` – view för att se all information om evenemang.
+---
 3. Kör varje skript i tur och ordning (öppna filen → kör med F5).
 
 ### 4. Starta webbgränssnittet
@@ -88,7 +88,7 @@ eftersom den hämtar data från API:et med fetch.
 
 1. Öppna projektet i VS Code.
 ```powershell
-cd K2-UmeaTeam
+cd K2-MergeForce
 code .
 ```
 2. Installera tillägget "Live Server".
@@ -99,7 +99,7 @@ OBS: API:et måste köras först (se avsnittet om externt API), annars visas ing
 
 ## Externt API och kända begränsningar
 
-Webbsidan hämtar evenemangsdata från ett externt API som tillhandahålls av
+Webbsidan hämtar fiktiv evenemangsdata från ett externt API som tillhandahålls av
 kursledaren (separat repo, se "Klona och starta API:et" ovan).
 API:et returnerar en JSON-array med evenemang.
 
@@ -122,7 +122,7 @@ Testningen görs manuellt i webbläsaren. API:et måste köras först.
 
 ### Webbgränssnittet
 1. Starta API:et och öppna webbsidan via Live Server.
-2. Klicka på "Load Events" – kontrollera att evenemang visas som kort.
+2. Klicka på "Hämta evenemang" knapp – kontrollera att evenemang visas som kort.
 3. Kontrollera att statusmeddelandet visar antal hämtade evenemang.
 4. Testa sökfältet – skriv en titel och kontrollera att listan filtreras.
 5. Testa kategorifiltret – välj en kategori och kontrollera att endast

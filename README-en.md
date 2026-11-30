@@ -48,7 +48,7 @@ K2-UmeaTeam/
 ## Installation and startup
 ### 1. Clone the project
 ```powershell
-git clone https://github.com/valentincorceac/K2-UmeaTeam.git
+git clone  https://github.com/valentincorceac/K2-MergeForce.git
 ```
 ### 2. Clone and start the API
 ```powershell
@@ -71,16 +71,16 @@ independent in this project.
 #### Steps
 1. Open SSMS and connect to your SQL Server instance.
 2. Run the scripts in the following order (the files are in the `database/` folder):
-
-   1. `01-schema.sql` – creates the database and tables
-   2. `02-data.sql` – database test data
-   3. `03-queries.sql` – join queries
-   4. `04-procedures.sql` – SQL procedure for sorting by category
-   5. `05-queries.sql` – join queries
-   6. `06-triggers.sql` – creates a trigger that automatically logs all new registrations
-   7. `07-trigger-tests.sql` – tests the trigger
-   8. `08-views.sql` – view for seeing all information about an event
-
+---
+  1. `01-schema.sql` – creates the database and tables
+  2. `02-data.sql` – database test data
+  3. `03-queries.sql` – join queries
+  4. `04-procedures.sql` – SQL procedure for sorting by category
+  5. `05-queries.sql` – join queries
+  6. `06-triggers.sql` – creates a trigger that automatically logs all new registrations
+  7. `07-trigger-tests.sql` – tests the trigger
+  8. `08-views.sql` – view for seeing all information about an event
+---
 3. Run each script in order (open the file → run with F5).
 
 ### 4. Start the web interface
@@ -89,7 +89,7 @@ because it fetches data from the API with fetch.
 
 1. Open the project in VS Code.
 ```powershell
-cd K2-UmeaTeam
+cd K2-MergeForce
 code .
 ```
 2. Install the "Live Server" extension.
@@ -100,7 +100,7 @@ NOTE: The API must be running first (see the External API section), otherwise no
 
 ## External API and known limitations
 
-The website fetches event data from an external API provided by the course
+The website fetches fictitious event data from an external API provided by the course
 instructor (separate repo, see "Clone and start the API" above).
 The API returns a JSON array of events.
 
@@ -123,7 +123,7 @@ Testing is done manually in the browser. The API must be running first.
 
 ### Web interface
 1. Start the API and open the website via Live Server.
-2. Click "Load Events" – check that events are shown as cards.
+2. Click "Hämta evenemang" button – check that events are shown as cards.
 3. Check that the status message shows the number of fetched events.
 4. Test the search field – type a title and check that the list is filtered.
 5. Test the category filter – select a category and check that only
