@@ -31,7 +31,7 @@ BEGIN
 END;
 GO
 
--- Test 1: Hämtar evenemang i kategorin Musik.
+
 EXEC dbo.usp_GetEventByCategory @CategoryName = N'Musik';
 
 -- Test 2: En kategori som saknas ska ge noll rader.
