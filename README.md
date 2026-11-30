@@ -99,7 +99,7 @@ OBS: API:et måste köras först (se avsnittet om externt API), annars visas ing
 
 ## Externt API och kända begränsningar
 
-Webbsidan hämtar fiktiv evenemangsdata från ett externt API som tillhandahålls av
+Webbsidan hämtar fiktiv data från ett externt API som tillhandahålls av
 kursledaren (separat repo, se "Klona och starta API:et" ovan).
 API:et returnerar en JSON-array med evenemang.
 
@@ -135,7 +135,7 @@ Testningen görs manuellt i webbläsaren. API:et måste köras först.
    - Fyll i korrekt → kontrollera att bekräftelse visas.
 
 ### Felhantering
-8. Stäng av API:et och klicka "Load Events" – kontrollera att ett
+8. Stäng av API:et och klicka "Hämta evenemang" – kontrollera att ett
    felmeddelande visas (inte en krasch).
 
 ### Databas (SQL)

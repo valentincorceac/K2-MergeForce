@@ -100,7 +100,7 @@ NOTE: The API must be running first (see the External API section), otherwise no
 
 ## External API and known limitations
 
-The website fetches fictitious event data from an external API provided by the course
+The website fetches fictitious data from an external API provided by the course
 instructor (separate repo, see "Clone and start the API" above).
 The API returns a JSON array of events.
 
@@ -136,7 +136,7 @@ Testing is done manually in the browser. The API must be running first.
    - Fill in correctly → check that a confirmation is shown.
 
 ### Error handling
-8. Turn off the API and click "Load Events" – check that an
+8. Turn off the API and click "Hämta evenemang" – check that an
    error message is shown (not a crash).
 
 ### Database (SQL)
