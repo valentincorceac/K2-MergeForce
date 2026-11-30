@@ -74,11 +74,12 @@ fristående i det här projektet.
   1. `01-schema.sql` – skapar databasen och tabellerna
   2. `02-data.sql` – databas testdata.
   3. `03-queries.sql` – join frågor.
-  4. `04-procedures.sql` - SQL-procedur för att sortera efter kategori
-  5. `05-queries.sql` - join fråger
-  6. `06-triggers.sql` - skapar trigger som loggar alla nya anmälningar automatiskt
-  7. `07-trigger-tests.sql` - testar trigger
-  8. `08-views.sql` – view för att se all information om evenemang.
+  4. `04-views.sql` – view för att se all information om evenemang.
+  5. `05-procedures.sql` - SQL-procedur för att sortera efter kategori
+  6. `06-queries.sql` - join fråger
+  7. `07-triggers.sql` - skapar trigger som loggar alla nya anmälningar automatiskt
+  8. `08-trigger-tests.sql` - testar trigger
+
 ---
 3. Kör varje skript i tur och ordning (öppna filen → kör med F5).
 
