@@ -177,7 +177,9 @@ Testningen görs manuellt i webbläsaren. API:et måste köras först.
 
 ## Kanban-tavla
 
+- **Nice to have:** Idéer och uppgifter som är inte krävande.
 - **Backlog:** Idéer och framtida uppgifter.
+- **Sprint Goal:** Veckomål.
 - **Ready:** Uppgifter som uppfyller Definition of Ready.
 - **In Progress:** Pågående arbete.
 - **Review / PR:** Väntar på granskning.
