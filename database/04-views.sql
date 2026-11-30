@@ -10,7 +10,6 @@
   -- Fråga: hur vyn har testats
   -- Svar: Vi använde CREATE VIEW som vi sedan testade med våran testdata. Genom SELECT * FROM dbo.vw_EventOverview.
 
-
 USE EventFlowDB
 GO
 
